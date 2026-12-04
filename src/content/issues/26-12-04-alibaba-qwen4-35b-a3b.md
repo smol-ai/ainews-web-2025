@@ -1,38 +1,41 @@
 ---
 id: MjAyNS0x
-title: Alibaba Releases Qwen4-35B-A3B Multimodal MoE
-date: '2026-12-01T05:44:39.731046Z'
+title: Alibaba Releases Qwen4-35B-A3B with Advanced MoE Architecture
+date: '2026-12-04T05:44:39.731046Z'
 description: >-
   **Alibaba** launched **Qwen4-35B-A3B**, a native multimodal Mixture of Experts
   (MoE) model with **35B total** and **3B active parameters**, featuring a
-  **1M-token native context**. It outperforms dense Qwen3.8-27B and matches
-  Qwen3.8-Flash-Next at about one-third the size. The model uses **Gated
-  DeltaNet** and **Qwen Sparse Attention** architectures with **256 experts**.
-  Independent evaluations show it scores **25 on the Intelligence Index**,
-  leading models under 150B parameters, with significant gains on benchmarks and
-  cost efficiency. It supports various runtimes including **vLLM**,
-  **transformers**, and **llama.cpp**, and offers quantization options for lower
-  memory use. Pricing details and performance metrics highlight its competitive
-  edge in speed and cost.
+  **1M-token native context**. It uses **Gated DeltaNet** and **Qwen Sparse
+  Attention** architectures and is priced competitively on Alibaba Cloud.
+  Independent evaluations show it outperforms previous Qwen models and rivals
+  Inkling 2 Mini at a fraction of the cost. The model supports various runtimes
+  including **vLLM**, **llama.cpp**, and **Ollama**, with fine-tuning
+  capabilities via **TRL**. Quantization and adaptation tools like **Unsloth**
+  enable efficient deployment on limited hardware.
 companies:
   - alibaba
-  - hugging-face
+  - huggingface
   - ollama
-  - vllm-project
+  - unsloth
+  - artificial-analysis
+  - arena
+  - vllm
+  - trl
 models:
   - qwen4-35b-a3b
   - qwen3.8-27b
   - qwen3.8-flash-next
+  - inkling-2-mini
 topics:
   - multimodality
   - mixture-of-experts
-  - model-performance
-  - quantization
-  - fine-tuning
-  - model-deployment
-  - reinforcement-learning
-  - speculative-decoding
   - model-architecture
+  - model-quantization
+  - fine-tuning
+  - model-performance
+  - model-deployment
+  - speculative-decoding
+  - reinforcement-learning
 people:
   - rasbt
   - ben_burtenshaw
@@ -45,9 +48,10 @@ people:
 ---
 
 
+
 **a quiet day.**
 
-> AI News for 12/1/2026-12/1/2026. We checked 12 subreddits, [544 Twitters](https://twitter.com/i/lists/1585430245762441216) and no further Discords. [AINews' website](https://news.smol.ai/) lets you search all past issues. As a reminder, [AINews is now a section of Latent Space](https://www.latent.space/p/2026). You can [opt in/out](https://support.substack.com/hc/en-us/articles/8914938285204-How-do-I-subscribe-to-or-unsubscribe-from-a-section-on-Substack) of email frequencies!
+> AI News for 12/3/2026-12/4/2026. We checked 12 subreddits, [544 Twitters](https://twitter.com/i/lists/1585430245762441216) and no further Discords. [AINews' website](https://news.smol.ai/) lets you search all past issues. As a reminder, [AINews is now a section of Latent Space](https://www.latent.space/p/2026). You can [opt in/out](https://support.substack.com/hc/en-us/articles/8914938285204-How-do-I-subscribe-to-or-unsubscribe-from-a-section-on-Substack) of email frequencies!
 
 
 
