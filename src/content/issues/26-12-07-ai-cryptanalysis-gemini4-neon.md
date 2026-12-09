@@ -175,7 +175,7 @@ people:
   - **Licensing threshold**: Remote compute above 12M TPP for China-headquartered firms requires a license, roughly 200 GB300s.
   - **Transition**: Existing deployments have 90 days to comply. There is a recommender-system carve-out.
   - **Affected capacity**: About 300MW+ of neocloud capacity serving Chinese offtakers is affected ([detail](https://x.com/SemiAnalysis_/status/2130030808941449258)).
-- **Hugging Face and open source**: Hugging Face is being acquired by Nvidia. Clem Delangue argues that each of Google, Anthropic and OpenAI matches China's total compute, that the US holds 72% of global compute, and that open source is the check on concentration ([@ClementDelangue](https://x.com/ClementDelangue/status/2129963530786861244)).
+- **Hugging Face and open source**: Clem Delangue argues that each of Google, Anthropic and OpenAI matches China's total compute, that the US holds 72% of global compute, and that open source is the check on concentration ([@ClementDelangue](https://x.com/ClementDelangue/status/2129963530786861244)).
 - **Funding and usage**:
   - **Cognition**: Valued at $78B with a $1.4B run rate ([@joshjnunez](https://x.com/joshjnunez/status/2129627246793035804)).
   - **DatologyAI**: Raised a $100M Series B at a $1B valuation ([@arimorcos](https://x.com/arimorcos/status/2129977659493134716)).
