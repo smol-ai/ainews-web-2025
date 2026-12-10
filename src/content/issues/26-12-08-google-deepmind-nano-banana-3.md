@@ -63,21 +63,125 @@ people:
 
 # AI Twitter Recap
 
-**Nano Banana 3: Google's Layer-Aware Image Model Ships Broadly**
+## Focus Story: Nano Banana 3
 
-- **Launch**: Google DeepMind released Nano Banana 3 and calls it its "most precise image model yet." The model targets step-by-step editing: isolating objects, splitting scenes into layers and generating transparent backgrounds ([announcement](https://x.com/GoogleDeepMind/status/2130347348953845824), [Sundar Pichai](https://x.com/sundarpichai/status/2130354457565421885)).
-  - **Editing controls**: It adds consistent characters, reliable multi-turn edits, exact HEX color control, named font control, up to 14 reference images and layered SVG output with live-editable text ([details](https://x.com/GoogleDeepMind/status/2130347351772684374), [Phil Schmid](https://x.com/_philschmid/status/2130347561672401168)).
-  - **Perception in the generator**: Promptable 2D instance segmentation, metric depth and 3D surface normals now run in the image model. Google says this builds on its "Vision Banana" research ([Koray Kavukcuoglu](https://x.com/koraykv/status/2130359161833861234), [vgabeur](https://x.com/vgabeur/status/2130358820664918338)).
-- **Pricing and API details**: Prices run from $0.034 per image at 1K to $0.34 at 8K, the same as Nano Banana 2.1 ([AI Studio](https://x.com/GoogleAIStudio/status/2130348356534739312), [Phil Schmid](https://x.com/_philschmid/status/2130347558979682377)).
-  - **Output formats**: Generation is native at 1K/2K, with upscaling to 8K on v1beta. Output includes native RGBA PNGs, hard masks and 3–6 layer splits.
-  - **Integration notes**: `thinking_level` accepts minimal, medium (default) or high; there is no "low" setting. Google recommends a 300s client timeout for 8K, layer-split and SVG jobs. For alpha PNGs, leave "checkerboard" out of the prompt.
-- **Availability**: Rollout covers the Gemini app (18+), Search AI Mode, AI Studio, the Gemini API paid tier, Flow, Antigravity, Google Pics, Docs, Slides, Drive and Workspace. Partner access includes Adobe, Figma, ComfyUI, fal, Krea and Higgsfield ([Google](https://x.com/Google/status/2130348018750881926), [Search](https://x.com/Google/status/2130442594937082073), [fal](https://x.com/fal/status/2130367462692512030)).
-  - **Gemini app redesign**: The app adds a template gallery, up to 4 images per request (10 on Pro/Ultra), an object-level editor and shareable custom or artist-made styles ([Google](https://x.com/Google/status/2130381893275148697), [Gemini app](https://x.com/GeminiApp/status/2130408817766944946)).
-- **Independent evals**: Results are strong but vary by arena.
-  - **Higgsfield Arena**: Debuted at #1, tied with Seedream 5.5 at 1067 (±16), +47 over Nano Banana 2.1 ([Higgsfield](https://x.com/higgsfield/status/2130399455560253758)).
-  - **LMArena**: #2 in Multi-Image Edit (1498) and #1 in its 3D Imaging & Modeling category, ahead of GPT Image 2.5 Sunburst. It places #4 in Single Image Edit and #7 in Text-to-Image (1356) ([Arena](https://x.com/arena/status/2130431738749055058), [T2I breakdown](https://x.com/arena/status/2130431744709181890)).
-  - **Roboflow segmentation**: 71.3% Mask F1@50, third behind Astra Low (73.6%) and Argon High (72.4%). It was faster (61s/image) and cheaper ($0.12/image) than both ([skalskip92](https://x.com/skalskip92/status/2130449930921844847)).
-- **Early-tester caveats**: A pre-launch tester found built-in presets clean, but importing custom style references still had rough edges ([kimmonismus](https://x.com/kimmonismus/status/2130349416678883742)). Another user reported that a chair-color edit dropped every flower in the scene ([nicdunz](https://x.com/nicdunz/status/2130429716049842324)).
+
+**Google DeepMind shipped Nano Banana 3 (NB3), positioned as an editing and precision model rather than a raw generation upgrade, and rolled it out across Google's consumer, developer and enterprise products on the same day.**
+
+- **Launch:** DeepMind called it "our most precise image model yet," built for step-by-step editing: isolating objects, splitting scenes into layers and creating transparent backgrounds ([@GoogleDeepMind](https://x.com/GoogleDeepMind/status/2130347348953845824)). Listed features include consistent characters, reliable multi-turn edits, HEX color control, real-world knowledge and up to 8K exports ([@GoogleDeepMind](https://x.com/GoogleDeepMind/status/2130347351772684374)). The release was teased hours earlier ([@GeminiApp](https://x.com/GeminiApp/status/2130264389769183472), [@kimmonismus](https://x.com/kimmonismus/status/2130228136981975237)).
+- **Executive messaging:** [@sundarpichai](https://x.com/sundarpichai/status/2130354457565421885) framed the problem as "changing one small thing without losing the things you liked." [@demishassabis](https://x.com/demishassabis/status/2130371548532167164) said the team worked with artists and developers on consistency and precision. [@OfficialLoganK](https://x.com/OfficialLoganK/status/2130348107565293715) added "adaptive scene effects." [@joshwoodward](https://x.com/joshwoodward/status/2130353145029267853) stressed that the model and the new interface were "built together."
+- **Developer surface:** NB3 is in the Gemini API (paid tier) and AI Studio at the same price as Nano Banana 2.1, starting at $0.034 per 1K image. It adds an SVG API parameter ([@GoogleAIStudio](https://x.com/GoogleAIStudio/status/2130348356534739312), [@GoogleAIStudio](https://x.com/GoogleAIStudio/status/2130362582783647762)).
+- **Gemini app redesign:** NB3 is free for all users globally ([@GeminiApp](https://x.com/GeminiApp/status/2130354931924148633)). The redesigned app adds:
+  - a template and style gallery;
+  - up to 4 images per generation (10 on Pro/Ultra);
+  - custom shareable styles built from reference images, colors and fonts;
+  - an object-level editor to select, restyle, resize or erase ([@Google](https://x.com/Google/status/2130381893275148697), [@GeminiApp](https://x.com/GeminiApp/status/2130358851186958754), [@GeminiApp](https://x.com/GeminiApp/status/2130359363357573338)).
+  
+  Resolution in the app is capped at 2K for Pro/Ultra subscribers, and access is 18+ ([@GeminiApp](https://x.com/GeminiApp/status/2130359372874432595), [@GeminiApp](https://x.com/GeminiApp/status/2130359374430535764)).
+- **Artist-created styles:** Gemini launched styles made with printmakers, typographers and 3D sculptors. Users can also save their own colors, fonts and references as a shareable style link ([@GeminiApp](https://x.com/GeminiApp/status/2130408817766944946), [@GeminiApp](https://x.com/GeminiApp/status/2130411475739287796), [@GeminiApp](https://x.com/GeminiApp/status/2130411477417054215)).
+- **Google-wide rollout:**
+  - Gemini app, Search, Antigravity, NotebookLM, Google Pics, Docs, Slides and Drive.
+  - Creative tools: Flow, Adobe, Figma and ComfyUI.
+  - Builders: Gemini API and AI Studio.
+  - Enterprise: Gemini for business, Google Ads and Workspace ([@Google](https://x.com/Google/status/2130348018750881926)).
+  - Search image creation and editing in AI Mode ([@Google](https://x.com/Google/status/2130442593360130445), [@Google](https://x.com/Google/status/2130442594937082073)).
+  - Google Pics gets layer splitting and one-click object removal or replacement ([@Google](https://x.com/Google/status/2130408856610054484), [@ChanduThota](https://x.com/ChanduThota/status/2130352171971686676)).
+- **Third-party day-0 availability:** fal, Krea and Higgsfield. fal exposes separate endpoints for text-to-image, edit, upsample, SVG layering, video-to-image, layer decomposition, segmentation and dense perception ([@fal](https://x.com/fal/status/2130367462692512030), [@fal](https://x.com/fal/status/2130367469193662901), [@krea_ai](https://x.com/krea_ai/status/2130429729446797552), [@higgsfield](https://x.com/higgsfield/status/2130476090015858828)).
+
+## Technical details (official)
+
+
+- **Output formats:**
+  - Native transparent PNGs (RGBA).
+  - Hard masks and 3–6 layer splits.
+  - Layered SVG output.
+  - Native 1K/2K generation, with upscaling to 4K/8K depending on product; 8K upscaling is on v1beta ([@_philschmid](https://x.com/_philschmid/status/2130347558979682377), [@Google](https://x.com/Google/status/2130348016280224204)).
+- **Pricing:** $0.034 at 1K up to $0.34 at 8K ([@_philschmid](https://x.com/_philschmid/status/2130347558979682377)).
+- **Perception built into the generator:**
+  - Promptable 2D instance segmentation, metric depth and 3D surface normals, all from a single steerable image model ([@_philschmid](https://x.com/_philschmid/status/2130347561672401168), [@koraykv](https://x.com/koraykv/status/2130359161833861234)).
+  - This builds on Google's "Vision Banana" research: dense CV tasks steered zero-shot through natural language ([@vgabeur](https://x.com/vgabeur/status/2130358820664918338)).
+- **Control:** Exact HEX color and named-font control, plus up to 14 reference images per request.
+- **API notes before shipping** ([@_philschmid](https://x.com/_philschmid/status/2130347561672401168)):
+  - `thinking_level` accepts minimal, medium (default) or high. There is no "low" option.
+  - Set a 300s client timeout for 8K, layer splits and SVG.
+  - For alpha PNGs, keep "checkerboard" and background colors out of the prompt.
+- **Depth demo:** NB3 split Washington Square Park into five depth layers, so the arch can be isolated, relit from day to night and reordered in front of the tree canopy ([@koraykv](https://x.com/koraykv/status/2130359160021934543)).
+
+## Independent evals and leaderboards
+
+
+- **LMArena** ([@arena](https://x.com/arena/status/2130431738749055058), [@arena](https://x.com/arena/status/2130431741747995108), [@arena](https://x.com/arena/status/2130431744709181890)). Results are strongest on editing and weaker on pure text-to-image:
+
+  | Leaderboard | Rank | Score | Change vs NB 2.1 |
+  |---|---|---|---|
+  | Multi-Image Edit | #2 | 1498 | +82 (from #10, 1416) |
+  | Multi-Image Edit, 3D Imaging & Modeling | #1 | 1564 | ahead of GPT Image 2.5 Sunburst (1545) |
+  | Single-Image Edit | #4 | 1480 | +64 |
+  | Text-to-Image | #7 | 1356 (also reported as 1365) | +51 |
+
+  - Single-Image Edit categories: #2 in 3D (1525), #3 in Text Rendering (1546), #3 in Product/Branding (1517).
+  - Arena's two text-to-image posts report slightly different scores (1365 vs 1356).
+- **Higgsfield Arena:** #1, tied with Seedream 5.5, at 1067 (±16) with a 57.4% win rate, +47 over NB 2.1. It leads in Prompt Following, Reference Match and Physics. Higgsfield notes the rankings may shift as voting continues ([@higgsfield](https://x.com/higgsfield/status/2130399455560253758)).
+- **Roboflow segmentation test** ([@skalskip92](https://x.com/skalskip92/status/2130449930921844847)):
+
+  | Model | Mask F1@50 | Time/image | Cost/image |
+  |---|---|---|---|
+  | Astra Low | 73.6% | 73 s | $0.21 |
+  | Argon High | 72.4% | 99 s | $0.30 |
+  | Nano Banana 3 | 71.3% | 61 s | $0.12 |
+
+  NB3 ranked third on accuracy but was the fastest and cheapest. These are early results on a few images from Roboflow's VLM benchmark; more experiments are promised.
+
+## Hands-on reviews
+
+
+- **[@kimmonismus](https://x.com/kimmonismus/status/2130349067033301424)** had pre-launch early access (disclosed as #GooglePartner) and ran 11 tests:
+  - **Transparency stress test:** a backlit puppy in tall grass was cut out with no green halo and individual fur hairs intact. NB3 even reconstructed the hidden paws; three grass blades remained on the tail tip ([@kimmonismus](https://x.com/kimmonismus/status/2130349355316166970)).
+  - **Layered SVG:** text curves around cans, and editing it updates shadows and reflections with zero extra model calls ([@kimmonismus](https://x.com/kimmonismus/status/2130349394662994333)).
+  - **Caveat:** built-in presets worked cleanly, but custom reusable styles had rough edges when importing references. He advises checking the actual export before handoff ([@kimmonismus](https://x.com/kimmonismus/status/2130349416678883742)).
+- **[@nicdunz](https://x.com/nicdunz/status/2130368058820899105)** ran a series of physical-consistency probes:
+  - A bar chart (12/8/16/4) had correct heights on the first try.
+  - Emptying a glass correctly changed how stripes refract through it ([@nicdunz](https://x.com/nicdunz/status/2130488854851514629)).
+  - A camera cutaway lined up well against the original in a slider comparison ([@nicdunz](https://x.com/nicdunz/status/2130481305204740559)).
+  - A transparent mesh veil was cut out and composited over different colors ([@nicdunz](https://x.com/nicdunz/status/2130506471041605948)).
+  - Cost and latency per image ([@nicdunz](https://x.com/nicdunz/status/2130481812568776867)).
+  - A "vacation roll" photo series ([@nicdunz](https://x.com/nicdunz/status/2130399516712903018)).
+  - **3D reconstruction:** one NB3 image encoded slices that reconstructed into a watertight 2,044,606-triangle dragon mesh. Neighboring slices overlapped 78.4% versus 20.6% when shuffled. The profile view held up, but head-on the muzzle and wings degraded ([@nicdunz](https://x.com/nicdunz/status/2130535975751155716)).
+  - **Failure case:** asked to change only a chair's color, NB3 "got the green right and lost every flower" ([@nicdunz](https://x.com/nicdunz/status/2130429716049842324)).
+  - General enthusiasm: [@nicdunz](https://x.com/nicdunz/status/2130478439790460957), [@nicdunz](https://x.com/nicdunz/status/2130544650486464833).
+- **Other demos:**
+  - A photography-book page with a printed caption ([@fofrAI](https://x.com/fofrAI/status/2130381776535347616)).
+  - A concept sketch taken to a 3D-printed lamp ([@tulseedoshi](https://x.com/tulseedoshi/status/2130374148719514062)).
+  - A "nano-banana-parallax" agent skill that one-shots scroll-effect websites using transparent assets ([@genevieve__h](https://x.com/genevieve__h/status/2130348417347948565)).
+  - An NB3 + HappyWan image-to-video pipeline ([@adilinthewild](https://x.com/adilinthewild/status/2130373059668578543)).
+
+## Opinions and interpretation
+
+
+- **Supportive:**
+  - [@m__dehghani](https://x.com/m__dehghani/status/2130397208696775071) calls "edits that hold up over many turns" the underrated line. Stable multi-turn editing lets a complex edit become a plan of small, checkable steps, effectively "test-time compute for image editing."
+  - [@BorisMPower](https://x.com/BorisMPower/status/2130430993916108826) (OpenAI): "looks like a better version of Photoshop."
+  - [@rowancheung](https://x.com/rowancheung/status/2130461301575192670): generation quality is saturated and the big jumps are now on the editing side, which makes it "hard to see a way back for legacy design apps."
+  - Hype-level reactions: [@chetaslua](https://x.com/chetaslua/status/2130374084613829082) ("generational run"), [@scaling01](https://x.com/scaling01/status/2130355427359519204) ("Google bros actually cooked"), [@sedielem](https://x.com/sedielem/status/2130350118507520000).
+- **Critical or neutral:**
+  - The editing advantage does not carry over to pure text-to-image, where NB3 is #7 on LMArena.
+  - Selective edits still leak, as in the chair/flowers case.
+  - Custom style import is rough.
+  - The Roboflow segmentation result is still a small sample.
+  - [@TheRundownAI](https://x.com/TheRundownAI/status/2130350873620418873) offered a straight news summary.
+
+## Context
+
+
+- NB3 lands in a crowded week:
+  - A Seedream 5.5 tie on Higgsfield's leaderboard.
+  - GPT Image 2.5 Sunburst as the main editing competitor.
+  - Gemini 4 Neon already pulling coding users away from Claude (see below).
+- Folding segmentation, depth and normals into the generator moves image models into territory held by dedicated CV models and design tools. That explains the same-day integrations with Adobe, Figma and ComfyUI.
+- Talent context: Concept, which emerged from stealth the same day, is co-founded by Phil Chen, who led inference for Gemini 1.5 Flash and the original Nano Banana at GDM ([@kimmonismus](https://x.com/kimmonismus/status/2130356688431804514)).
+
+
+## Other Models
 
 **Efficient-Tier and Open Model Releases**
 
@@ -251,5 +355,51 @@ people:
 ## Less Technical AI Subreddit Recap
 
 > /r/Singularity, /r/Oobabooga, /r/MachineLearning, /r/OpenAI, /r/ClaudeAI, /r/StableDiffusion, /r/ChatGPT, /r/ChatGPTCoding, /r/aivideo, /r/aivideo
+
+
+### 1. Nano Banana 3 and Open Video Weights
+
+  - **[Google launches Nano Banana 3: splits any flat image into editable layers, isolates objects with a tap, outputs live editable SVG text, and upscales to 8K!🛑](https://www.reddit.com/r/GeminiAI/comments/1yg2lvn/google_launches_nano_banana_3_splits_any_flat/)** (Activity: 1447): ****Google DeepMind announced [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)**, a Gemini image model positioned around structured image editing rather than prompt rerolling: flat images can be decomposed into editable layers, objects isolated and modified, hidden regions inpainted, transparent backgrounds generated, and colors/fonts controlled via exact hex or font names. In Google Flow/API workflows, it can output layered SVGs with live editable text and scene-aware effects, plus improved multi-turn consistency, text translation/rendering, native `1K/2K` generation, and upscaling to `4K/8K`; rollout includes Gemini apps, Search, Flow, Workspace/Pics, Ads, Gemini API/AI Studio, and provenance via SynthID/C2PA.** The top comments are mostly low-signal reactions—e.g. “rip photoshop” and “Time to switch to pixel”—framing the announcement as competitive pressure on Adobe/Photoshop rather than engaging with implementation details or benchmarks.
+
+
+  - **[Nvidia releases weights of Sana-Video-2.5 model , 16B model that generates video with synchronized audio.](https://www.reddit.com/r/StableDiffusion/comments/1yftf1h/nvidia_releases_weights_of_sanavideo25_model_16b/)** (Activity: 734): ****Nvidia/Efficient-Large-Model released open weights** for [`SANA-Video_2.5`](https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5), a `16.9B`-parameter text-to-video+audio model: `14B` video stream + `2B` audio stream, using **Qwen3-VL-4B** as text encoder, **LTX-2.5 VAE** for video, and **MiniMax-H3 waveform VAE** for `32 kHz` stereo audio. The model targets `1344×768` video at `24 FPS` for `5/10/15 s` clips with synchronized English/Chinese speech; both a base model and few-step distilled model are released under **Apache 2.0** for SANA weights, with third-party component licenses retained. Sampling details include a base `30`-step stochastic sampler with `η=0.6`, flow shift `12` video / `3` audio, video CFG `3→6`, audio CFG `7`; the distilled variant supports `8` or `4` steps with no CFG.** Commenters were positive about another open-weight video model and anticipated **ComfyUI** integrations, but the showcased output was criticized as low-quality—especially stiff talking-head motion, plastic-looking skin, and weak realism. The main debate was less about architecture and more about whether the demo quality justifies the compute/resources behind the release.
+
+    - Commenters noted the release is significant primarily because **NVIDIA published open weights** for a `16B` video model with synchronized audio, making it available for downstream tooling and experimentation. One user specifically pointed to the **ComfyUI** ecosystem as a likely place where practical workflows, optimizations, and community integrations may emerge.
+    - A technically relevant comparison was made to earlier open video-model releases such as **Wan** and **Seedance**, arguing that initial demos can look weak but model ecosystems may improve after community iteration. The same comment claimed **Wan stopped releasing open weights** after negative reception, framing community feedback as potentially affecting future open-weight video releases.
+
+  - **[Nano Banana 3 filters](https://www.reddit.com/r/Bard/comments/1yg8li1/nano_banana_3_filters/)** (Activity: 22): **A **Google Flow** user reports that **Nano Banana 3** was forcibly rolled out as a replacement for **Nano Banana Pro** on their Pro plan, with no current option to continue using Pro in Flow. They describe Nano Banana 3 as higher-resolution with improved reference fidelity and editing tools, but technically closer to **Nano Banana 2.1** than Pro, with more aggressive safety filtering that flags comparatively mild prompts/scenes.**
+
+
+
+### 2. AI-Assisted Science and Math Claims
+
+  - **[Anthropic's Levent Alpöge claims to have solved the abc conjecture](https://www.reddit.com/r/ClaudeAI/comments/1yfk296/anthropics_levent_alpöge_claims_to_have_solved/)** (Activity: 1519): ****Levent Alpöge** claimed in an [X post](https://x.com/__alpoge__/status/2130080183470411888) that he and an anonymous collaborator, using **Claude** heavily, obtained a broad package of unproven-by-post results including the **abc conjecture**, effective Roth/Mordell, Vojta, effective Zilber–Pink for mixed Shimura varieties, “absolute shtuki,” and results around ERH/Artin/Dedekind. The announcement provides no proofs or preprint yet, frames the breakthrough as finding the *“right definition,”* and notes possible overlap with work by **Scholze** and collaborators, so the technical status is currently only an extraordinary unsupported claim.** Commenters were overwhelmingly skeptical, treating phrases like *“effective Zilber–Pink for all mixed Shimura varieties”* as implausibly sweeping without a manuscript. Other top replies were jokes or confusion rather than substantive mathematical analysis.
+
+    - One comment gives a minimal formulation of the **abc conjecture**: for coprime integers `a + b = c` with `gcd(a,b,c)=1`, the product of distinct prime factors `rad(a,b,c)` is conjectured to not be “much smaller” than `c`. Another technically relevant phrase quoted from the claim is **“effective Zilber-Pink for all mixed Shimura varieties”**, which commenters viewed skeptically as an extremely broad/deep arithmetic-geometry assertion rather than something easily credible from a social-media post.
+
+  - **[Theoretical physicists tested AI on 50 unpublished research problems—and realized the AI was catching mistakes made by the human experts (49/50 solved, and an MIT physicist is now doing Ph.D.-thesis-level work in a weekend)](https://www.reddit.com/r/singularity/comments/1yffe4g/theoretical_physicists_tested_ai_on_50/)** (Activity: 1370): **The post claims an AI system was evaluated on `50` unpublished theoretical-physics research problems, reportedly solving `49/50` and identifying mistakes by human experts; it also claims an **MIT physicist** is using it to produce “Ph.D.-thesis-level” work over a weekend. No concrete benchmark protocol, model name/version, problem set, verification methodology, or reproducible artifacts are provided in the supplied content, so the technical validity of the claims cannot be assessed.** The top comments are mostly speculative or sarcastic: users suggest physics may be the next domain to see major AI impact and push back on the “AI is just a parrot” framing. There is no substantive technical debate in the provided comments.
+
+
+  - **[Claude finds a new dwarf planet in our solar system using 12 year old publicly available telescope data](https://www.reddit.com/r/ClaudeAI/comments/1yg8vq6/claude_finds_a_new_dwarf_planet_in_our_solar/)** (Activity: 1362): **The image is a **technical infographic** (not a meme) summarizing Anthropic’s claim that **Claude helped identify a candidate trans-Neptunian object/dwarf planet, “TESS TNO-2,”** in archival telescope data: [image](https://i.redd.it/2m62djcwle6i1.gif). Per the linked writeup, the object is estimated at roughly **`700–900 km` diameter**, lies beyond Neptune/Pluto, and was found via a Claude-written *shift-and-stack* search over public data, including up to **`25,000` candidate motion paths per sky patch** with major effort spent on subtracting crowded Milky Way starlight. The comments add important context: it is currently a **candidate submitted to the Minor Planet Center**, independently identified by an MIT team as **TESS TNO-2**, with additional Subaru/Isaac Newton Telescope observations improving the orbit fit by about **`4×`**.** Commenters mostly focused on the novelty of the workflow rather than the image itself, joking about the prompt and pricing while noting that the writeup is more technically significant than the title. A key debate is that the discovery was not purely “Claude found a planet” but rather an AI-assisted reanalysis of data that had been searched before, with success depending on broader path search coverage and follow-up observations.
+
+    - A detailed comment notes the object is currently a **candidate submitted to the Minor Planet Center**, estimated at `700–900 km` in diameter, roughly one-third Pluto’s size, and at nearly twice Pluto’s maximum distance from the Sun. The search reportedly used 12-year-old public telescope images, with Claude writing its own `shift-and-stack` code, focusing heavily on crowded-field starlight subtraction near the Milky Way, and testing up to `25,000` candidate motion paths per sky patch in just under five hours.
+    - The same dataset had reportedly been searched before by **Rice and Laughlin (2020)**, but the commenter says the new run may have succeeded by exploring more candidate paths. Seven days after the prompt, an **MIT team led by Te Han** independently reported the same object as **TESS TNO-2** using eight years of TESS data; the Anthropic author had five additional Subaru and Isaac Newton Telescope observations that improved the orbital fit by about `4x` and led to co-authorship on the paper.
+
+
+### 3. LLM Runtime and Agent Browser Infrastructure
+
+  - **[MiniMax casually drops a way to replace expensive GPU memory using SSDs for AI inference, with almost no performance hit. 176x cheaper per GB.](https://www.reddit.com/r/singularity/comments/1yeykir/minimax_casually_drops_a_way_to_replace_expensive/)** (Activity: 3097): **The [image](https://i.redd.it/0qsb3lnmr36i1.jpeg) is a tweet from **MiniMax/RyanLee** announcing **MFlashKV**, an open-source NVMe I/O engine for moving LLM **KV cache** storage from costly HBM to SSD during inference. The claim is that SSD-backed KV caching can match all-HBM performance in a **MiniMax-M4 replay**—`14.2 ms` median per output token across `768` sessions—while using storage priced around **$1.25/GB** versus **~$220/GB HBM**, or roughly **176× cheaper per GB**; relevant links include [`MiniMax-AI/MFlashKV`](https://github.com/MiniMax-AI/MFlashKV) and the [MiniMax-M4 technical report](https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf). Technically, this is about reducing inference memory cost for long-context / high-concurrency serving by offloading KV cache, not replacing GPU compute or model weights; the likely constraints are workload-specific prefetching, NVMe bandwidth/latency, batching behavior, and whether the access pattern can hide I/O behind decoding.** Commenters were impressed by the pace of LLM inference-efficiency gains but immediately asked *“what’s the catch?”* and criticized the original post for omitting links. The main implicit debate is whether the benchmark represents a general HBM replacement or a carefully optimized KV-cache offload path that works best under specific serving conditions.
+
+    - A commenter supplied the missing primary sources for the claim: **MiniMax-AI/MFlashKV** on GitHub (https://github.com/MiniMax-AI/MFlashKV) and the **MiniMax M4 technical report** PDF (https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf), which are the relevant materials for evaluating how KV-cache/offloaded inference uses SSD storage instead of expensive GPU memory.
+    - The main technical skepticism raised was around the practical “catch”: whether replacing GPU memory with NVMe/SSD-backed KV storage could introduce hidden bottlenecks or hardware wear. One commenter specifically questioned whether the required read/write intensity would *“kill a NVMe at insane speeds,”* pointing to SSD endurance and I/O patterns as key implementation concerns beyond headline cost-per-GB savings.
+
+  - **[UPDATE: I built a browser from scratch in Rust with Claude Code. 2.5 million passing tests later, Claude now has its own browser fleet.](https://www.reddit.com/r/ClaudeCode/comments/1yg5qzr/update_i_built_a_browser_from_scratch_in_rust/)** (Activity: 1712): ****Jake** reports major progress on **Tab.**, an independent Rust browser engine built largely with Claude/GPT assistance: custom JS engine/GC/JIT, DOM/CSS/layout/compositor/rendering stack, no Chromium/WebKit/Gecko/WebView, now claiming `2.53M` passing tests, `97.94%` WPT testharness, `100%` Test262 except one documented exclusion, and `100%` WebAssembly ([gettab.dev](https://gettab.dev)). The project is being optimized for agentic browser workloads via MCP: multi-instance fleet management, pausable/forkable/replayable sessions, compact observations, byte budgets, conditional multi-step actions, awaited JS execution, persistent sessions, sandboxing via Landlock/seccomp, and early Puppeteer/CDP compatibility; published benchmarks claim `11.9 ms` cold start and `69 MB` per isolated agent session versus Chrome’s `295.9 ms` and `231.6 MB`, with caveats that Chrome still wins on some heavy pages.** Top comments focus almost entirely on trust and governance: users are reluctant to install a closed-source browser from an unknown individual, especially via curl-to-shell, and several argue it is “wild” not to open source something as security-critical as a browser.
+
+    - Multiple commenters raised a **security and auditability concern** around distributing a closed-source browser, arguing that a browser is too fundamental and high-risk to trust without source review. The most technical comparison was to **Ladybird**, which commenters noted is open source, actively developed, sponsored, and perceived as more polished despite the post’s claim of `2.5 million` passing tests.
+
+  - **[Qwen4-35B at 6,901 tok/s on a single RTX 5090 (batch 32)](https://www.reddit.com/r/Qwen_AI/comments/1yf8flk/qwen435b_at_6901_toks_on_a_single_rtx_5090_batch/)** (Activity: 243): **A Hugging Face package, [`gizai/Qwen4-35B-A3B-Gizlang-NV4`](https://huggingface.co/gizai/Qwen4-35B-A3B-Gizlang-NV4), claims **Qwen4-35B-A3B** serving on a single **RTX 5090** at `6,901 tok/s` in the post title, with the linked summary reporting up to `~9.3k tok/s` at `batch=32`. The distribution is a `33.65 GB` **Apache-2.0 NVFP4 + DFlash 2** `gizlang` build with no Python/PyTorch/CUDA-toolkit/glibc dependency, OpenAI/Anthropic-compatible APIs, offline operation, signed plugin loading, and claimed throughput enabled by pre-packed NVFP4 weights, speculative decoding, tiered VRAM/pinned-RAM/NVMe residency, LFU expert caching, and paged KV management.** Top comments were skeptical about the closed-source runtime, specifically asking whether *“zero telemetry”* has been independently verified. Others questioned how `~6.9k tok/s` is achievable versus typical local inference speeds, while one commenter argued that RTX 5090 owners could run stronger models instead of optimizing for this smaller/quantized package.
+
+    - Commenters questioned the throughput context behind **Qwen4-35B at `6,901 tok/s` on a single RTX 5090**, noting that the headline uses **batch size `32`**, which is not directly comparable to single-user latency. Reported single-session numbers included **~`1200 tok/s` on RTX 5090 with Ninfer**, ~`100 tok/s` on an Apple **M5 Pro 64GB** setup, and ~`30 tok/s` on a **Radeon 9700XT**, highlighting the importance of distinguishing batched aggregate throughput from per-session generation speed.
+    - One technical concern raised was whether the closed-source stack has been independently verified for **zero telemetry**. The comment implies that without source access or network/runtime auditing, claims about privacy or offline behavior are difficult to validate.
 
 
