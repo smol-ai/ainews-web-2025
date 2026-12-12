@@ -55,7 +55,6 @@ people:
 
 # AI Twitter Recap
 
-
 **Congress Moves Against Open-Weight Models**
 
 - **TRACE Act**: Reps. Josh Gottheimer and John Moolenaar introduced a bipartisan bill that, per Semafor, would require Hugging Face and GitHub to verify the identity of anyone who uploads or downloads powerful AI models from foreign adversaries ([summary](https://x.com/kimmonismus/status/2130979135405125673)).
@@ -67,7 +66,8 @@ people:
   - **Derivatives and liability**: Quantization, distillation, fine-tuning and merging would count as frontier models above a $10M threshold, and creators would face strict liability.
   - **Attributed claims**: The same thread cites FEC donations from Anthropic employees to the TRACE sponsors. That framing comes from the poster and has not been independently verified.
 - **Senate committee**: The incoming Senate Democratic caucus voted to create a bipartisan, bicameral Joint Select Committee on AI with legislative power. It is modeled on the 1946 Atomic Energy Committee, and the goal is Republican and House buy-in by early January ([@SenatorSlotkin](https://x.com/SenatorSlotkin/status/2130822849485046153)).
-- **Pushback**: Clement Delangue urged people to speak up for open-source AI ([post](https://x.com/ClementDelangue/status/2130982160744251476)). John Carmack argued that open models are not "backyard black hole generators" ([post](https://x.com/ID_AA_Carmack/status/2131109214739128594)). Nathan Lambert circulated an explainer for constituents to send to representatives ([post](https://x.com/natolambert/status/2131066204156785014)). BFL's policy lead testified to the House Judiciary Committee in favor of open weights ([post](https://x.com/opensauceAI/status/2131102293357367557)).
+- **Pushback**: Clement Delangue urged people to speak up for open-source AI ([post](https://x.com/ClementDelangue/status/2130982160744251476)). John Carmack argued that open models are not "backyard black hole generators" ([post](https://x.com/ID_AA_Carmack/status/2131109214739128594)). Nathan Lambert circulated an explainer for constituents to send to representatives ([post](https://x.com/natolambe=-[0987u654321`  qwertyuiiop
+':?L/k.jhgfdsart/status/2131066204156785014)). BFL's policy lead testified to the House Judiciary Committee in favor of open weights ([post](https://x.com/opensauceAI/status/2131102293357367557)).
 - **Pause and cap debate**: Soumith Chintala challenged Eric Steinberger's proposal to cap open releases at the current open frontier ([critique](https://x.com/soumithchintala/status/2130801798424170918)).
   - **Steinberger's case**: He cited roughly 1,000× pretraining compute-efficiency gains over four years and cheap abliteration as reasons for verification-based pacing ([reply](https://x.com/EricSteinb/status/2130807505525878921)).
   - **Chintala's counter**: He argued the cap is arbitrary and that a better release bar would be safety-testing abliterated variants ([follow-up](https://x.com/soumithchintala/status/2130858793193832559)).
