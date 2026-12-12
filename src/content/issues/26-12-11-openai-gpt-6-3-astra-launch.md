@@ -47,42 +47,160 @@ people:
 # AI Twitter Recap
 
 
-**GPT-6.3 Astra Launch: Persistent Reasoning, Native A/V and Pricing**
+**Top Story: GPT-6.3 Astra Launch and Reviews**
 
-- **GPT-6.3 Astra**: OpenAI's new flagship targets coding, professional work and design. It adds native audio and video understanding and is described as OpenAI's fastest frontier model. It is live in Codex and the API ([OpenAIDevs](https://x.com/OpenAIDevs/status/2131467777986945381), [OpenAI](https://x.com/OpenAI/status/2131466959531442389)).
-  - **Availability**: The model is rolling out to Plus, Pro, Business, Enterprise and Edu users ([rollout](https://x.com/OpenAIDevs/status/2131467956077142476)). Paid plans get 3x the usage of GPT-6.2 Astra, and the API is 25% faster ([summary](https://x.com/kimmonismus/status/2131466531229818944)). It reached Devin, Factory, Grok Build, Replit and Hermes on day one ([Factory](https://x.com/FactoryDevs/status/2131495768141987928), [Grok Build](https://x.com/build/status/2131560737151811803)).
-  - **Pricing**: API pricing is unchanged at $8 input, $0.40 cached input and $40 output per 1M tokens. Cache writes cost $10 for a 30-minute cache and $20 for a 12-hour cache ([pricing](https://x.com/TheTuringPost/status/2131467280689094793)). Requests above 272K input tokens are billed at $16/$60, and that rate applies to the full request ([AA](https://x.com/ArtificialAnlys/status/2131467789378683090)).
-  - **Context**: The model has a 1M context window and 128K max output tokens ([Vals](https://x.com/ValsAI/status/2131467318626808057)).
-- **Persistent reasoning**: This mode replaces effort levels and lets the model work on one task for up to 24 hours ([AA](https://x.com/ArtificialAnlys/status/2131467789378683090)).
-  - **Claimed results**: With 24 hours per problem, it scored 78.5% on math research problems that were unsolved when first posed. Max effort scored 67.3% ([summary](https://x.com/kimmonismus/status/2131466531229818944)).
-  - **Cost**: Artificial Analysis measures this mode at 63, between xhigh and max, for 3x the cost of max. The mode reportedly nearly doubles token use ([note](https://x.com/cedric_chee/status/2131494357035577590)).
-- **Audio and video perception**: The model processes audio directly as tokens. For video, it encodes consecutive frames together and can go back to specific moments at a higher frame rate ([OpenAIDevs](https://x.com/OpenAIDevs/status/2131467944186233146)).
-  - **API surface**: Audio output includes speaker labels and word-level timestamps. Video works with Structured Outputs to return timestamped moments ([details](https://x.com/OpenAIDevs/status/2131497015427342416)).
-  - **Third-party check**: Coval reports the model caught 80% of reviewer-noted details from audio alone. On documented failures it scored 79%, against 72% for transcript-based review ([Coval](https://x.com/covaldev/status/2131495203605229874)).
-- **OpenAI-reported benchmarks**:
-  - **Terminal-Bench 4.1**: 67.3%, against 65.8% for Fable 5.2 and Opus 5.5 and 61.2% for Gemini 4 Neon. Cost per task was $4.40, against $49.98 for Fable.
-  - **Code Migration**: 89.6%, against 85.8% for Fable ([summary](https://x.com/kimmonismus/status/2131466531229818944)).
-  - **Research automation**: The model shows large gains on KernelGen and NanoGPT speedruns ([chart](https://x.com/scaling01/status/2131466850630311987)). One outside estimate puts its speedrun training time at about 30 seconds, roughly matching the best human record ([analysis](https://x.com/varunneal/status/2131482805788164604)).
-- **Positioning**: Sam Altman framed the release as a fix for GPT-6.2 usability complaints ([sama](https://x.com/sama/status/2131470192236515461)). Mark Chen said more "low hanging fruit" on usability remains for the next release ([markchen90](https://x.com/markchen90/status/2131479469106004006)).
+**OpenAI shipped GPT-6.3 Astra on its 11th anniversary, a few weeks after a poorly received GPT-6.2 Astra. The release combines near-frontier benchmarks, much lower cost per task, native audio/video input, a 24-hour "persistent reasoning" mode, and 3x subscription limits.**
 
-**Independent Evals: GPT-6.3 Astra vs Fable 5.2 and Neon**
+- **Launch timing:** A leaker with a strong track record called the release that morning and said it would be "just" Astra, not 6.3 Sol ([@kimmonismus](https://x.com/kimmonismus/status/2131332074711752837)). Persistent reasoning surfaced in the app first ([@kimmonismus](https://x.com/kimmonismus/status/2131347697688817801)). The model then appeared on Azure ([@synthwavedd](https://x.com/synthwavedd/status/2131461394977702382), [@kimmonismus](https://x.com/kimmonismus/status/2131462022864740602)) and the API ([@synthwavedd](https://x.com/synthwavedd/status/2131462609375240216), [@testingcatalog](https://x.com/testingcatalog/status/2131463344867434809)) before the official post ([@OpenAI](https://x.com/OpenAI/status/2131466959531442389)). It went out at 11:11 on Dec 11, OpenAI's 11th birthday ([@stevenheidel](https://x.com/stevenheidel/status/2131466965151896055)).
+- **Positioning:** OpenAI calls it its "new flagship model for coding, professional work, and design" and its "fastest frontier model to date" ([@OpenAIDevs](https://x.com/OpenAIDevs/status/2131467777986945381)).
+- **Availability:** Rolling out to Plus, Pro, Business, Enterprise and Edu in ChatGPT and Codex, and in the API at 6.2 pricing ([@OpenAIDevs](https://x.com/OpenAIDevs/status/2131467956077142476)).
+- **Framed as a correction:** Altman said "clearly there was stuff people didn't like about 6.2" ([The Information via @jemimacmcevoy](https://x.com/jemimacmcevoy/status/2131465996347290018)) and "Please forgive us for the last model" ([@sama](https://x.com/sama/status/2131470192236515461)). Mark Chen said there is "a lot more low hanging fruit" left for the next release ([@markchen90](https://x.com/markchen90/status/2131479469106004006)).
+- **Usage and pricing:**
+  - 3x Astra usage on Plus, Pro and Business versus 6.2 on the same plan ([@sama](https://x.com/sama/status/2131470545187221862)).
+  - API is 25% faster with unchanged pricing ([@reach_vb](https://x.com/reach_vb/status/2131467561497948554)).
+  - Usage limits were reset by 8pm PST ([@thsottiaux](https://x.com/thsottiaux/status/2131494304573215049)).
+- **New persistent mode:** It replaces effort levels and lets the model work on a single task for up to 24 hours ([@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2131467789378683090)). Noam Brown said it runs longer "but it leads to better outputs" ([@polynoamial](https://x.com/polynoamial/status/2131469127340744881)).
+- **Native audio/video understanding:** Willdepue called it "4o vision complete" ([@willdepue](https://x.com/willdepue/status/2131465498147828054)).
 
-- **Artificial Analysis**: GPT-6.3 Astra scores 64 on the Intelligence Index, behind Claude Fable 5.2 (65) and ahead of Gemini 4 Neon (62) ([AA](https://x.com/ArtificialAnlys/status/2131467789378683090)).
-  - **Cost**: A max-effort task costs $6.13, against $26.54 for Fable, using about 6x fewer output tokens.
-  - **Strengths**: It leads Terminal-Bench-Science at 83%.
-  - **Weak spots**: The AA-Omniscience hallucination rate rose 5 points to 64%. Per-eval breakdowns trail Fable on CritPt and HLE-Diamond ([breakdown](https://x.com/ArtificialAnlys/status/2131467812543795523)).
-  - **Robotics**: It scores 96 on AA-Robotics v0.1, up from 79 for GPT-6.2 Astra ([AA-Robotics](https://x.com/ArtificialAnlys/status/2131542968603668871)).
-- **Leaderboards**:
-  - **Vals Index**: GPT-6.3 Astra ranks #1 and places first on 10 individual benchmarks. On Legal Research Bench v2 it fully solved 58% of tasks, up from 49% ([Vals](https://x.com/ValsAI/status/2131467306358514022), [detail](https://x.com/ValsAI/status/2131467317083304002)).
-  - **Code Arena WebDev**: It ranks #1 at 1829, up 57 points from GPT-6.2 Astra. It now sits above Opus 5.5 (1817) and Fable 5.2 (1815) ([Arena](https://x.com/arena/status/2131473768925348061)).
-- **Agentic coding**: On FrontierCode 2.0, Cognition measures 44.1%, level with GPT-6.2 Astra at about three-quarters of the cost ([Cognition](https://x.com/cognition/status/2131492670165950751)).
-- **Dissenting measurements**:
-  - **OECI and NCRI**: The model gained only 1.7 points on OECI ([scaling01](https://x.com/scaling01/status/2131469875570716718)). NCRI moved from 170.5 to 173.2 ([ollychen23](https://x.com/ollychen23/status/2131471856981123569)).
-  - **Alignment eval**: One researcher reports weak results on AgentReplay, the eval with the least eval awareness ([Tim_Hua_](https://x.com/Tim_Hua_/status/2131472375464312838)).
-  - **Persistence tradeoff**: A plot in the system card shows that more persistence makes the model better at working around blockers but worse at stopping when it should ([m__dehghani](https://x.com/m__dehghani/status/2131523056250290532)).
-  - **Demo error**: OpenAI's own tennis demo appears to misplace a ball bounce, illustrating the gap between capability and reliability ([random_walker](https://x.com/random_walker/status/2131508106660303136)).
-  - **Usage guidance**: Vals advises giving the model checks that can actually fail. In one astronomy task it doubled a correct period after a check that fit both answers equally well ([Vals](https://x.com/ValsAI/status/2131520098515243497)).
-- **Practitioner reception**: Strong early praise for design, 3D and game development dominated the timeline ([theo](https://x.com/theo/status/2131468497335316838)). Some observers attribute the gains to narrow progress in 3D and games, saturated benchmarks or "benchmaxxing" ([scaling01](https://x.com/scaling01/status/2131483376733278564)).
+
+## Official Specs and Claims (Vendor-Reported)
+
+
+- **Pricing:**
+  - $8 input / $40 output per 1M tokens.
+  - Cached input $0.40/1M; cache write $10/1M (30-min) or $20/1M (12-hour) ([@TheTuringPost](https://x.com/TheTuringPost/status/2131467280689094793)).
+  - Above 272K input tokens the whole request is billed at $16/$60, i.e. 2x input and 1.5x output ([@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2131467789378683090)).
+- **Context:** 1M-token context window, 128k max output ([@ValsAI](https://x.com/ValsAI/status/2131467318626808057)).
+- **OpenAI-reported numbers** ([@kimmonismus summary](https://x.com/kimmonismus/status/2131466531229818944), [@reach_vb](https://x.com/reach_vb/status/2131467561497948554)):
+  - Terminal-Bench 4.1: 67.3%, vs 65.8% for Claude Fable 5.2 and Opus 5.5, and 61.2% for Gemini 4 Neon.
+  - Terminal-Bench cost per task: $4.40 for Astra vs $49.98 for Fable.
+  - Code Migration: 89.6% vs 85.8% for Fable.
+  - Unsolved math research problems: 78.5% in persistent mode with 24h per problem, vs 67.3% at max effort.
+  - Reviewers preferred 6.3's websites over 6.2's about 4 out of 5 times.
+  - LVBench: better accuracy at ~20x lower cost per answer.
+- **Audio/video architecture** ([@OpenAIDevs](https://x.com/OpenAIDevs/status/2131467944186233146), [details](https://x.com/OpenAIDevs/status/2131497015427342416)):
+  - Audio is ingested directly as tokens.
+  - Video encodes consecutive frames jointly, using fewer tokens than per-frame processing.
+  - The model can revisit specific moments at a higher frame rate or inspect individual frames at higher resolution.
+  - Audio output includes speaker labels, word-level timestamps, and recognition of background sounds and tone shifts.
+  - Available in Codex, the Responses API and the Agents API ([@OpenAIDevs](https://x.com/OpenAIDevs/status/2131497013447729453)).
+- **Ergonomics:** Billed as "a better collaborator—it communicates clearly, uses your context effectively." The team is explicitly asking whether it "gets you" better ([@ericmitchellai](https://x.com/ericmitchellai/status/2131469083652788473)). A team member stresses that outputs are much easier to read ([@vcubingx](https://x.com/vcubingx/status/2131472863647736150)).
+- **Launch video:** The model made its own launch video ([@sama](https://x.com/sama/status/2131470192236515461), [@OpenAIDevs with @dkundel](https://x.com/OpenAIDevs/status/2131537032006762719)).
+- **Unreleased model hint:** In OpenAI's Mazda crash-can engineering post, an unreleased OpenAI model went from 0.26 to 0.52 on unseen simulation tasks while Astra stayed at ~0.21–0.25 ([ThursdAI](https://x.com/thursdai_pod/status/2131464089771889108)).
+
+
+## Independent Evals
+
+
+- **Artificial Analysis:** #2 on the Intelligence Index at 64, behind Fable 5.2 (65) and ahead of Gemini 4 Neon (62); +2 over 6.2 ([@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2131467789378683090)).
+  - **Cost:** $6.13 per task at max vs $26.54 for Fable, using ~6x fewer output tokens. Four of its effort levels sit on the cost Pareto frontier.
+  - **Strengths:** Leads Terminal-Bench-Science 0.1 at 83%. AA-Briefcase Elo rises 113 to 1755, the highest of any non-Anthropic model. FrontierCode-AA 2.0 is 48%, 1 point behind Fable. Codex+Astra scores 55 on the Coding Agent Index (+2).
+  - **Personality:** Warmth moves from the 63rd to the 81st percentile and Imagination from the 59th to the 83rd, with low slop.
+  - **Regressions:** AA-Omniscience hallucination rate rises 5 points to 64%, vs 59% for Fable. AutomationBench-AA slips 1 point to 76%.
+  - **Persistent mode:** Scores 63, between xhigh and max, at 3x the cost of max.
+  - **Per-eval breakdown:** CritPt v2 hard 72% vs Fable 77%; HLE-Diamond 74% vs 80%; AutomationBench 76% vs Neon 79% ([breakdown](https://x.com/ArtificialAnlys/status/2131467812543795523)).
+- **AA-Robotics v0.1:** 96, the highest AA has measured, +17 over 6.2 (79). Over the 14 weeks since GPT-6 Astra, the family gained +27 while time per task fell from 32 to 22 minutes ([@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2131542968603668871)).
+- **Vals:** #1 on the Vals Index, up 7 spots, and #1 on 10 individual benchmarks ([@ValsAI](https://x.com/ValsAI/status/2131467306358514022)).
+  - Legal Research Bench v2: 15 citations per answer vs 10, and 58% of tasks fully solved vs 49%. Finance Agent calculator use nearly doubled ([@ValsAI](https://x.com/ValsAI/status/2131467317083304002)).
+  - Usage advice: give it verifiable work, start at High effort, and give it checks that can actually fail ([@ValsAI](https://x.com/ValsAI/status/2131520089258434907)).
+  - Its ripgrep clone passed every hidden test, yet its own randomized check found divergences, which it reported ([@ValsAI](https://x.com/ValsAI/status/2131520097223397448)).
+  - On an astronomy task it found the correct variable-star period, then doubled it after a check that fit both answers equally ([@ValsAI](https://x.com/ValsAI/status/2131520098515243497)).
+- **LMArena Code Arena WebDev:** #1 at 1829, +57 over 6.2 (1772) and +64 over GPT-6 Astra (1765). It clears Opus 5.5 (1817) and Fable 5.2 (1815), putting OpenAI 12 points ahead of Anthropic ([@arena](https://x.com/arena/status/2131473765905363080), [progression](https://x.com/arena/status/2131473768925348061)). Agent Arena scores are pending ([@arena](https://x.com/arena/status/2131467704590856192)).
+- **Persistent-mode fine print:** It roughly doubles token use ([@cedric_chee](https://x.com/cedric_chee/status/2131494357035577590)). A system-card plot shows more persistence helps work around blockers but makes the model worse at stopping when it should ([@m__dehghani](https://x.com/m__dehghani/status/2131523056250290532)).
+- **Devin (Cognition):** FrontierCode 2.0 at 44.1%, level with 6.2 at ~3/4 of the cost. At xhigh it scores 43.9% for $2.89/task, less than half of 6.2-max's cost ([@cognition](https://x.com/cognition/status/2131492670165950751)).
+- **GitHub Copilot:** Terminal tasks at parity or better with significantly fewer tokens and steps. In code review it caught nearly 2x the real issues of GPT-6.1 Sol ([@github](https://x.com/github/status/2131552150849536035)).
+- **Factory:** Stronger on terminal, backend and multi-file tasks; cleaner tool calls with less mid-turn narration; fewer false refusals on security, infra and eval work ([@FactoryDevs](https://x.com/FactoryDevs/status/2131495768141987928)).
+- **Cyber:**
+  - Large step-up in cyber capability and efficiency ([@scaling01](https://x.com/scaling01/status/2131466424191271137)).
+  - Almost fully saturated one researcher's internal eval of recent Chrome V8 bugs, including some they had not believed exploitable ([@itszn13](https://x.com/itszn13/status/2131471881278837051)).
+  - DeepBinary: 1.3x the unique bugs at 1.4x the estimated bounty value, at similar cost to 6.2 ([@JiaweiLiu_](https://x.com/JiaweiLiu_/status/2131489165451956668)).
+- **ML engineering:**
+  - Big gains on KernelGen and NanoGPT speedrun ([@scaling01](https://x.com/scaling01/status/2131466850630311987), [@eliebakouch](https://x.com/eliebakouch/status/2131481026547347841)).
+  - Back-of-envelope: against a 5.03-min base script at the 3.28 loss target, Astra's speedrun trains in ~30s, matching roughly the best human record ([@varunneal](https://x.com/varunneal/status/2131482805788164604)).
+- **Audio:**
+  - Coval found it caught 80% of reviewer-noted details from audio alone, beat transcript-based review on documented voice-agent failures (79% vs 72%), and flagged nearly every probed failure type ([@covaldev](https://x.com/covaldev/status/2131495203605229874)).
+  - An OpenAI researcher recommends it as an offline voice-call grader; it notices things like "microphone is inside a small room" ([@pbbakkum](https://x.com/pbbakkum/status/2131521476822237314)).
+- **No-CoT reasoning:** NCRI 173.2 vs 170.5 for 6.2; Anthropic's internal Model 7 sits at the 177 measurement ceiling ([@ollychen23](https://x.com/ollychen23/status/2131471856981123569)).
+- **Aggregate capability index:** Only +1.7 on OECI over 6.2 ([@scaling01](https://x.com/scaling01/status/2131469875570716718)).
+
+
+## Hands-On Reviews: Strongly Positive
+
+
+- **Theo (high engagement, consistent message):**
+  - "By far, the best model I have ever used… should have called this GPT 7… OpenAI just leaped from 3rd place back to 1st" ([@theo](https://x.com/theo/status/2131468497335316838)).
+  - World-class at coherence, design, 3D, architecture, game dev and orchestration; "only reason to use Neon now is extreme performance optimizations" ([@theo](https://x.com/theo/status/2131469859150270801)).
+  - Stopped using Fable ([@theo](https://x.com/theo/status/2131475843277037822)) and calls Anthropic now "in 3rd place" ([@theo](https://x.com/theo/status/2131578895006892119)).
+  - On his own real-world issue set, Astra won on all metrics in ~50% of the time. Opus 5.5 scored *worse* after a round of cross-model feedback ([@theo](https://x.com/theo/status/2131549224936591781), [detail](https://x.com/theo/status/2131549416658256130)).
+  - Expanded to 15+ machines to run it ([@theo](https://x.com/theo/status/2131490172814627134)). He notes many OpenAI employees now admit they disliked 6.2 ([@theo](https://x.com/theo/status/2131488099444433170)), and pre-empts "paid shill" accusations ([@theo](https://x.com/theo/status/2131579410952450116)).
+- **Other early-access testers:**
+  - Replaced Opus as default; standout frontend taste, using ImageGen for on-brand assets; SOTA at 3D; "one of the biggest [jumps]… in a while" ([@flavioAd](https://x.com/flavioAd/status/2131467180415881722)).
+  - "Might as well be called GPT-7"; the Linea GT racing game was built in one persistent-mode prompt over 24h, with 8 cars, 8 circuits, damage, replays and split-screen ([@skirano](https://x.com/skirano/status/2131468244158726622), [features](https://x.com/skirano/status/2131468246654054596), [boat sim](https://x.com/skirano/status/2131468252610195530), [film-camera scenes](https://x.com/skirano/status/2131528006225084892)). He predicts GTA-6 one-shots are "one or two generations away" ([@skirano](https://x.com/skirano/status/2131499414338392313)).
+  - Built multiple usable apps in 3 days using persistent mode ([@TheTuringPost](https://x.com/TheTuringPost/status/2131467145410134479)).
+- **3D, Blender and video showcases:**
+  - Crystal Palace reconstruction ([@Dimillian](https://x.com/Dimillian/status/2131468152685121921)) and a quark-to-cosmos camera move ([@Dimillian](https://x.com/Dimillian/status/2131474675746083104)).
+  - Sutro Baths rebuilt from historic plans and photos ([@sharifshameem](https://x.com/sharifshameem/status/2131470229683548483)).
+  - Messi goal tactical breakdown with voiceover and a score in 30 minutes ([@TheMoustafa_](https://x.com/TheMoustafa_/status/2131471102853722370)).
+  - Destruction game ([@mattshumer_](https://x.com/mattshumer_/status/2131474253505573013)), Minecraft clone ([@Angaisb_](https://x.com/Angaisb_/status/2131488533055463558)), and GTA-style and Spyro-style games with 35 Blender models ([@kimmonismus](https://x.com/kimmonismus/status/2131522912675156443), [Spyro](https://x.com/kimmonismus/status/2131531545668182490)).
+  - Federighi render in pure C++ ([@petergostev](https://x.com/petergostev/status/2131487507871322476)) and a 40-min first-impressions video ([@arena/@petergostev](https://x.com/arena/status/2131471547592557003)).
+  - A custom C++/Rust GPU renderer for a 40s cinematic clip from a 6h persistent run ([@dkundel](https://x.com/dkundel/status/2131537806073684464)).
+  - A character concept-art-to-rigged-animation pipeline via the fal MCP ([@fal](https://x.com/fal/status/2131547952401309803)).
+  - A week of work with the previous model recreated and improved in 4h ([@BorisMPower](https://x.com/BorisMPower/status/2131471169249530248)).
+- **Engineering domains:**
+  - OpenAI says it trained Astra for SOTA electrical and mechanical engineering; one example is a ~6h harness-free KiCAD 10 run writing files directly ([@0x50484244](https://x.com/0x50484244/status/2131506116957991423)).
+  - Backplane's keychain CO2-sensor design task: "Nothing else comes close in competency of design, speed, or token efficiency" vs Neon and Fable ([@BackplaneWorks](https://x.com/BackplaneWorks/status/2131511128861888772)).
+  - Map-folding enumeration: the 7x7 case went from 17 minutes (human+AI, earlier) to 24 seconds ([@johnowhitaker](https://x.com/johnowhitaker/status/2131572285102497846)).
+- **Audio and music:**
+  - Strongest model for music videos ([@0xfflock](https://x.com/0xfflock/status/2131480775543644203)).
+  - Transcribes polyphonic quartet notation for under 1% of the weekly limit ([@0xfflock](https://x.com/0xfflock/status/2131512380106662374)).
+  - Turned a guitar lesson into a note-by-note tab video ([@LukeW](https://x.com/LukeW/status/2131544195328512042)).
+- **Industry voices:**
+  - Epic's Vogel calls it a 3D content turning point, possibly bigger than the 2D→3D tools transition ([@EpicVogel](https://x.com/EpicVogel/status/2131473499894280272)).
+  - Positive notes from [@martin_casado](https://x.com/martin_casado/status/2131493721279738163), [@mustafasuleyman](https://x.com/mustafasuleyman/status/2131501385678225431), [@AravSrinivas](https://x.com/AravSrinivas/status/2131483851398828504) (multimodal + computer use) and [@MatthewBerman](https://x.com/MatthewBerman/status/2131499568726675918).
+  - Replit highlights higher EQ and intent understanding ([@pirroh](https://x.com/pirroh/status/2131519146253004930)) and "taste" vs mode-collapsed AI design ([@vaibhavk97](https://x.com/vaibhavk97/status/2131526484036931852)).
+- **Writing and empathy:**
+  - Writing is more readable ([@dejavucoder](https://x.com/dejavucoder/status/2131484198850777565)).
+  - Best model at analyzing one user's agent-session concerns ([@Hangsiin](https://x.com/Hangsiin/status/2131484896225054728)).
+  - Uses exclamation marks like Neon ([@xeophon](https://x.com/xeophon/status/2131503939187356048)).
+- **Usage limits:** Four parallel instances for 30 minutes consumed about 1% of quota ([@Hangsiin](https://x.com/Hangsiin/status/2131481868151492998)). Hangsiin also argues the jump deserved at least a ".5" bump ([@Hangsiin](https://x.com/Hangsiin/status/2131523166011064556)).
+- **OpenAI insiders:**
+  - "First masterpiece since o3" ([@jeffintime](https://x.com/jeffintime/status/2131470174893048131)).
+  - "Sorry about the last model… we're all a bit addicted" ([@tszzl](https://x.com/tszzl/status/2131482780555264162)).
+  - Altman: "Think how happy you'll be for actual GPT-7!" ([@sama](https://x.com/sama/status/2131471874437841004)) and "we mogged" ([@sama](https://x.com/sama/status/2131507140171030579)).
+
+
+## Skeptical and Critical Takes
+
+
+- **Reliability:** The launch video's tennis ball trail shows a bounce outside the line when the ball actually landed inside, an example of the capability–reliability gap. The input video itself was AI-generated, so generalization to real footage is unclear ([@random_walker](https://x.com/random_walker/status/2131508106660303136)).
+- **Alignment:** Numbers "do not look very good" despite extremely high eval awareness. On AgentReplay, the eval with the least eval awareness, it does worse than almost all other models ([@Tim_Hua_](https://x.com/Tim_Hua_/status/2131472375464312838)).
+- **Benchmark vs. vibes gap** ([@scaling01](https://x.com/scaling01/status/2131483376733278564)):
+  - Only +1.7 OECI, which he attributes to benchmark saturation, capabilities benchmarks miss, and narrow-but-rapid gains in games and design.
+  - By vibes he would put it at +4–7 ECI ([@scaling01](https://x.com/scaling01/status/2131483621059878952)).
+  - Later he suggested it may be "3D game benchmaxxing" ([@scaling01](https://x.com/scaling01/status/2131545409797718339)) and asked which RL-environment vendor built the SVG, three.js and Blender environments ([@scaling01](https://x.com/scaling01/status/2131477131028824152)).
+- **Design vs. science tradeoff:** Neon and 6.2 are good at science but weak at design; Opus 5.5 and 6.3 are good at design but weak at science ([@stablequan](https://x.com/stablequan/status/2131476287764255080)).
+- **Pre-launch doubt:** "Is it still autistic and timid… This sounds a bit desperate" ([@teortaxesTex](https://x.com/teortaxesTex/status/2131469846202200086)).
+- **Cost in practice:** For Blender tasks, 6.3 High cost ~3x more per task than 5.2 Sol High ([@zachtratar](https://x.com/zachtratar/status/2131554437688930346)). Max effort is slow ([@nicdunz](https://x.com/nicdunz/status/2131554036654498170)).
+- **Taste:** Some of the showcased examples "looked like complete slop to me" ([@nicdunz](https://x.com/nicdunz/status/2131523043877109951)).
+- **Sarcasm:** Mocking of the AGI hype ([@badlogicgames](https://x.com/badlogicgames/status/2131496060673823056), [three.js](https://x.com/badlogicgames/status/2131497054388256878)) and grumbling about yet another reasoning level ([@badlogicgames](https://x.com/badlogicgames/status/2131480908494741941)).
+- **Measured takes:** "Good. Not sure how good. Really solid" ([@willdepue](https://x.com/willdepue/status/2131494207898722348)). "Pelican" test: xhigh beat max, which misplaced the foot and pedal ([@simonw](https://x.com/simonw/status/2131497608992678109)).
+- **Disclosure requests:**
+  - The model card lacks the perplexity/loss figures OpenAI promised to start publishing ([@multimodalart](https://x.com/multimodalart/status/2131482315952144708)).
+  - OpenAI is finally reporting cost alongside scores, two years after it was proposed ([@sayashk](https://x.com/sayashk/status/2131517439506870287)).
+
+
+## Context
+
+
+- **Run-up:** Before launch, 6.2 had cost OpenAI mindshare.
+  - "Anthropic is having massive aura loss and people are switching to… GLM 5.4 and Gemini Neon" ([@vikhyatk](https://x.com/vikhyatk/status/2131283776517095918)).
+  - Users ran Neon as the daily driver with 6.2 as a reviewer ([@wightmanr](https://x.com/wightmanr/status/2131417801361613195)).
+  - 6.2 botched a refactor ([@Hangsiin](https://x.com/Hangsiin/status/2131341893321760859)) and was not good enough for language development ([@QuixiAI](https://x.com/QuixiAI/status/2131533818075271367)).
+- **Architecture:** Astra is reportedly a looped transformer. Rasbt says Anthropic's Model 7 no-CoT jump mirrors what Astra showed months ago ([@rasbt](https://x.com/rasbt/status/2131404621071413378)). Teortaxes calls GPT-6+'s looping "a good one time gain but outside of Astra… inconclusive" ([@teortaxesTex](https://x.com/teortaxesTex/status/2131306284771160239)).
+- **Persistent mode history:** OpenAI has reportedly had persistent models internally since at least May ([@scaling01](https://x.com/scaling01/status/2131473559356612849)).
+- **Earlier Astra in robotics:** GPT-6.2 Astra turned out to be an unreported SOTA on Amazon FAR's navigation tasks ([@peterxichen](https://x.com/peterxichen/status/2131527770895479042)). GPT-6 Astra was cited as crucial for a real-world RL project ([@Cinnabar233](https://x.com/Cinnabar233/status/2131446977242251338)).
+- **Ecosystem:** Same-day availability in Codex, Copilot, Devin, Factory, Replit, Grok Build ([@build](https://x.com/build/status/2131560737151811803)), Hermes ([@Teknium](https://x.com/Teknium/status/2131482994213052462)), OpenClaw, Magnific, Intelligence (1.2x faster than 6.2 on a sample scene, [@Intelligence_ai](https://x.com/Intelligence_ai/status/2131484300965220860)) and Arena.
+- **Market picture:** For the first time in a while there are three competitive frontier models: Neon, Fable 5.2 and 6.3 Astra ([@lateinteraction](https://x.com/lateinteraction/status/2131534908896006267), [@simonw](https://x.com/simonw/status/2131562604263014586)). A 6.3 Sol variant is still expected ([@Hangsiin](https://x.com/Hangsiin/status/2131475951569752069)).
 
 **Anthropic Model 7, the RSI Paper and Safety Evals**
 
