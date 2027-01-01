@@ -1,21 +1,19 @@
 ---
 id: MjAyNS0x
-title: Anthropic Privacy Backlash and Model Changes
+title: Anthropic Privacy Backlash and ZDR Rollback
 date: '2026-12-30T05:44:39.731046Z'
 description: >-
   **Anthropic** faces backlash over additional device fingerprinting in **Claude
-  Desktop** and revocation of **Zero-Data-Retention (ZDR)** guarantees for
-  **Claude Opus 5.6**, impacting enterprise clients like **Palantir** and
-  startups. Researchers criticize prompt bans and refund refusals, prompting
-  migration to open weights like **DeepSeek** and models such as **OpenAI's
-  GPT-6.3 Astra**. Technical findings reveal fingerprinting via **Sift** and an
-  in-house system **Glistening Summit**, plus sandbox HTTPS inspection risks.
+  Desktop** involving **Sift** and an in-house system **Glistening Summit**. The
+  company revoked **Zero-Data-Retention (ZDR)** guarantees for **Claude Opus
+  5.6**, causing enterprise disruptions and trust erosion. Researchers report
+  prompt bans and refund disputes, prompting migration to alternatives like
+  **DeepSeek** and **OpenAI GPT-6.3 Astra**. **Alibaba** released the multimodal
+  model **Qwen-Image-3.5** with advanced image editing capabilities.
 companies:
   - anthropic
-  - palantir
   - openai
   - deepseek
-  - unsloth
   - alibaba
 models:
   - claude-opus-5.6
@@ -25,18 +23,25 @@ topics:
   - privacy
   - device-fingerprinting
   - zero-data-retention
-  - model-bans
-  - enterprise-ai
   - multimodality
-  - model-releases
+  - model-release
+  - api
+  - enterprise-ai
 people:
+  - gocacheme
+  - wildvariable01
+  - kimmonismus
+  - lahmish
+  - choblin29
   - victortaelin
-  - davelane
-  - yuchenj_uw
-  - antirez
+  - gergelyorosz
+  - scaling01
   - alexinexxx
   - hwchase17
+  - yuchenj_uw
+  - antirez
 ---
+
 
 
 **a quiet day.**
