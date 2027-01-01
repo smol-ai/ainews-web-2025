@@ -1,8 +1,43 @@
 ---
 id: MjAyNS0x
-title: SpaceXSI launches Grok 5
+title: SpaceXSI launches Grok 5 beta with 1.8T parameters
 date: '2026-12-31T05:44:39.731046Z'
+description: >-
+  **SpaceXSI** released **Grok 5** in early beta, a **1.8T-parameter looped
+  foundation model** with a **3.6T successor** in pre-training. It shows a
+  massive performance leap over Grok 4.7, rivaling **GPT-6.3 Astra** and
+  **Gemini 4 Neon** on independent benchmarks. The model supports a **500K token
+  context window** and tiered reasoning effort, with competitive pricing and
+  prompt caching improvements. Independent evaluations confirm Grok 5's top-tier
+  status and pro-RSI positioning without restrictions on cybersecurity or
+  superintelligence research.
+companies:
+  - spacexsi
+  - tesla
+  - artificial-analysis
+  - semianalysis
+  - mercor
+  - harvey
+  - anthropic
+  - openai
+models:
+  - grok-5
+  - grok-4.7
+  - gpt-6.3-astra
+  - gemini-4-neon
+topics:
+  - model-releases
+  - model-performance
+  - reinforcement-learning
+  - benchmarking
+  - long-context
+  - model-architecture
+  - model-pricing
+  - prompt-caching
+people:
+  - elonmusk
 ---
+
 
 **a quiet day.**
 
@@ -16,21 +51,72 @@ date: '2026-12-31T05:44:39.731046Z'
 # AI Twitter Recap
 
 
-**Grok 5 Beta Launch: Looped Architecture, Pricing and Benchmarks**
+**SpaceXSI closed out 2026 by releasing Grok 5 in early beta, posting a massive generational jump over Grok 4.7 across independent agentic, coding, legal, and hardware engineering benchmarks.**
 
-- **Grok 5 early beta**: SpaceXSI launched Grok 5 in early beta, targeting engineering, math, science, chip design, and vehicle simulation ([announcement](https://x.com/SpaceXSI/status/2138737888007487986), [details](https://x.com/SpaceXSI/status/2138737896547057845), [beta signup](https://x.com/SpaceXSI/status/2138737898082226601)).
-  - **Architecture and roadmap**: Elon Musk disclosed the release is built on a 1.8T-parameter looped foundation model receiving ongoing supplemental training and RL, while a 3.6T looped successor is 35% through an 18-day pretraining run ([@elonmusk](https://x.com/elonmusk/status/2138747821062861268)).
-  - **Specs and pricing**: The model supports a 500K context window and four effort levels (`low`, `medium`, `high`, `max`). Standard API pricing is $2/$6 per 1M input/output tokens ($0.20 cached, reflecting a 90% cache discount up from 75% on Grok 4.7), rising to $4/$12 ($0.40 cached) above 256K tokens ([@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2138740972381184323)).
-  - **Unrestricted research positioning**: SpaceXSI and Musk emphasized that Grok 5 avoids refusing legitimate cybersecurity, biomedical, and AI/SI research, claiming #1 performance on `frontier-rsi.org` ([@elonmusk](https://x.com/elonmusk/status/2138751939575746665)).
-  - **Availability**: Currently gated by request on the SpaceXSI platform, with upgrades rolling out to Grok Bot and Grok Build ([@mntruell](https://x.com/mntruell/status/2138738697004777788)).
-- **Artificial Analysis evaluation**: Grok 5 jumped 25 points over Grok 4.7 to score 60 on the AA Intelligence Index, matching Gemini 4 Neon (`xhigh`) and trailing only Anthropic and OpenAI models ([@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2138740972381184323)).
-  - **Agentic and terminal gains**: It ranked #1 on AA-Briefcase (1822 Elo, edging Claude Sonnet 5.5 `max`) and surged to 79% on Terminal-Bench-Science (up from 13%) and 68% on Terminal-Bench 4.1 (up from 25%).
-  - **Cost and calibration**: Across effort levels, Grok 5 scored 20–26 points higher than Grok 4.7 at 52–89% lower cost per task (`high` matches `max` at 60 while costing $2.98 vs. $6.97 per task). It also hit the 99th percentile for transparency on AA-PersonalityBench and a 6% hallucination rate on AA-Omniscience ([@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2138740985496502608)).
-- **Domain benchmarks (GDPx, APEX, LAB 2.0)**: Independent domain evaluations confirmed strong engineering and agentic performance at competitive cost.
-  - **SemiAnalysis GDPx**: Grok 5 placed third overall at 29.9% (behind Claude Opus 5.6 at 33.7% and GPT-Ada at 33.6%, and ahead of GPT-6.3 Astra at 29.3% and Grok 4.7 at 3.9%), averaging $51.28/task versus Astra's $117.89 and Opus 5.6's $48.36 ([@SemiAnalysis_](https://x.com/SemiAnalysis_/status/2138743159324660041)). On chip design, it scored 20.9%—ahead of Sonnet 5.6 (20.6%) and the first model outside OpenAI and Anthropic to clear 5%—and fourth in hardware design at 30.3% ([@SemiAnalysis_](https://x.com/SemiAnalysis_/status/2138743164882042957)).
-  - **Mercor APEX-Agents**: Pass@1 rose from 70.0% to 84.0% on APEX-Agents 1.1 (second only to Gemini 4 Carbon's 84.2%) and from 28.4% to 49.6% on APEX-Agents Pro ([@mercor](https://x.com/mercor/status/2138766186599112730)).
-  - **Legal and multi-agent stress tests**: Harvey's [@asadovsky](https://x.com/asadovsky/status/2138764776553730174) reported strong results on its private, uncontaminated LAB 2.0 legal evaluation, while an early tester demonstrated a single Grok 5 session coordinating 29,000+ agents to reconstruct Manhattan using real city permit data ([@JasonBud](https://x.com/JasonBud/status/2138740997534212226)).
-- **Compute and serving estimates**: Community analyst [@teortaxesTex](https://x.com/teortaxesTex/status/2138781138810241238) estimated—based on Musk's disclosures—that the 1.8T run used ~150B unique active parameters (~1.3e26 FLOPs across 220K GB300s over 11 days at >25% BF16 MFU on 100T tokens) and breaks even around $1.50/1M output tokens at 118 tok/s.
+- **Official beta launch**: SpaceXSI announced Grok 5 in request-only early beta (`spacexsi.com/news/grok-5`), stating the model surpasses all other frontier models on internal SpaceX and Tesla engineering benchmarks and puts the lab into the top three frontier AI companies [@SpaceXSI](https://x.com/SpaceXSI/status/2138737888007487986), [@SpaceXSI](https://x.com/SpaceXSI/status/2138737898082226601).
+- **Internal dogfooding and product rollout**: SpaceXSI leadership confirmed thousands of SpaceX staff tested the checkpoint over the holidays, with broader release, Grok Bot, and Grok Build upgrades planned after ironing out rough edges [@mntruell](https://x.com/mntruell/status/2138738697004777788), [@amanrsanger](https://x.com/amanrsanger/status/2138774298429108324), [@draecomino](https://x.com/draecomino/status/2138749941208035682).
+- **Looped architecture and 3.6T successor**: Elon Musk disclosed that the current Grok 5 beta is built on a **1.8T-parameter looped foundation model** still undergoing supplemental training and RL, while a **3.6T-parameter looped model** is already 35% through an 18-day pre-training run [@elonmusk](https://x.com/elonmusk/status/2138747821062861268).
+- **Independent eval confirmation**: Third-party benchmarks from Artificial Analysis, SemiAnalysis (GDPx), Mercor (APEX-Agents), and Harvey (LAB 2.0) corroborated a dramatic leap from Grok 4.7, placing Grok 5 in line with GPT-6.3 Astra and Gemini 4 Neon at roughly half the per-task cost of Astra [@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2138740972381184323), [@SemiAnalysis_](https://x.com/SemiAnalysis_/status/2138743159324660041), [@mercor](https://x.com/mercor/status/2138766186599112730), [@asadovsky](https://x.com/asadovsky/status/2138764776553730174).
+- **Explicit anti-refusal / pro-RSI positioning**: SpaceXSI and Musk emphasized that Grok 5 is not restricted on cybersecurity, biomedical, or AI/superintelligence research, claiming #1 performance on `frontier-rsi.org` [@SpaceXSI](https://x.com/SpaceXSI/status/2138737896547057845), [@elonmusk](https://x.com/elonmusk/status/2138751939575746665).
+
+## Technical Specifications, Pricing & Architecture
+
+
+**Confirmed Model Specs & API Pricing** (via [@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2138740972381184323) and [@elonmusk](https://x.com/elonmusk/status/2138747821062861268)):
+- **Base architecture**: 1.8T-parameter looped foundation model (with a 3.6T looped model at 35% pre-training completion, targeted for 18 days total pre-training).
+- **Context window**: 500K tokens.
+- **Reasoning effort tiers**: `low`, `medium`, `high`, and `max`.
+- **Standard pricing (≤256K tokens)**: $2.00 input / $0.20 cached input / $6.00 output per 1M tokens.
+- **Long-context pricing (>256K tokens)**: $4.00 input / $0.40 cached input / $12.00 output per 1M tokens.
+- **Prompt caching**: 90% cache discount (up from 75% on Grok 4.7).
+
+**Community Architecture & Compute Estimates** (analyst inferences, not officially confirmed by SpaceXSI):
+- Independent analyst [@teortaxesTex](https://x.com/teortaxesTex/status/2138781138810241238) estimated from Musk's disclosures and cluster capacity that SpaceXSI pretrained the 1.8T model coherently across ~220K GB300 GPUs at >25% BF16 MFU in ~11 days (~1.3e26 model FLOPs on ~100T tokens), with RL adding at most ~7e25 FLOPs for <2e26 all-in [@teortaxesTex](https://x.com/teortaxesTex/status/2138787384972202085).
+- Based on ~150B unique active parameters (~200B effective active with looping) and 118 tok/s serving speed on GB300 hardware, [@teortaxesTex](https://x.com/teortaxesTex/status/2138766630901751954) calculated an inference breakeven around $1.50/1M output tokens—implying 60%+ gross margins at the $6 output list price—while asking Musk to disclose exact active parameters and looping ratios [@teortaxesTex](https://x.com/teortaxesTex/status/2138790520230932871).
+
+## Independent Evaluations vs. Vendor Claims
+
+
+**Independent Research Evals**
+- **Artificial Analysis Intelligence Index**: Grok 5 scores **60** at both `high` and `max` effort—a **+25-point jump** over Grok 4.7—tying Gemini 4 Neon (`xhigh`) and trailing only Anthropic and OpenAI flagship models. Across low, high, and top effort tiers, Grok 5 scores 20–26 points higher at **52–89% lower cost per task** than Grok 4.7; `high` matches `max` at 60 while cutting cost per task by 57% ($2.98 vs. $6.97) [@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2138740972381184323).
+- **Artificial Analysis Sub-Benchmarks**:
+  - **AA-Briefcase (agentic knowledge work)**: Ranks **#1** at 1822 Elo (`max`), edging out Claude Sonnet 5.5 (`max`).
+  - **Terminal-Bench-Science**: **79%** (`max`), up from 13% on Grok 4.7 (`xhigh`).
+  - **Terminal-Bench 4.1**: **68%** (`max`), up from 25% on Grok 4.7 (`xhigh`).
+  - **AA-Omniscience**: **6%** hallucination rate (among the lowest measured).
+  - **AA-PersonalityBench**: **99th percentile** for Transparency and **82nd percentile** for Informativeness, with top traits including Flags Nuances, Literate, Admits Uncertainty, Evidence-Based, and Truthful [@ArtificialAnlys](https://x.com/ArtificialAnlys/status/2138788466439942280).
+- **SemiAnalysis GDPx**: Ranks **#3 overall** at **29.9%** (up from Grok 4.7's 3.9%), behind only Claude Opus 5.6 (33.7%) and GPT-Ada (33.6%), and ahead of GPT-6.3 Astra (29.3%). At list price, Grok 5 averages **$51.28/task** vs. **$117.89/task** for GPT-6.3 Astra and **$48.36/task** for Opus 5.6 [@SemiAnalysis_](https://x.com/SemiAnalysis_/status/2138743159324660041). In **chip design**, Grok 5 scores **20.9%**—beating Claude Sonnet 5.6 (20.6%) and Claude Fable 5.2 (15.6%) and becoming the first model outside OpenAI/Anthropic to clear 5%—while ranking **#4 in hardware design** at **30.3%** [@SemiAnalysis_](https://x.com/SemiAnalysis_/status/2138743164882042957).
+- **Mercor APEX-Agents**: On APEX-Agents 1.1 (Pass@1), Grok 5 jumps from 70.0% to **84.0%** (+14.0), trailing only Gemini 4 Carbon (84.2%). On the harder APEX-Agents Pro rubric, it jumps from 28.4% to **49.6%** (+21.2) [@mercor](https://x.com/mercor/status/2138766186599112730), with Mercor CEO Brendan Foody adding it is crushing internal benchmarks [@BrendanFoody](https://x.com/BrendanFoody/status/2138779575085834616).
+- **Harvey LAB 2.0 (Legal)**: Evaluated on unreleased, non-public real-world legal tasks graded via an Elo GRM calibrated against expert lawyer preferences—preventing benchmaxxing—Grok 5 delivered unexpectedly strong performance outside standard programmatically verifiable coding domains [@asadovsky](https://x.com/asadovsky/status/2138764776553730174).
+
+**Official Claims & Early Demos (Unverified Independently)**
+- SpaceXSI reported Grok 5 beats all frontier models on internal SpaceX/Tesla engineering suites and official charts cited SOTA on SWE Marathon and FrontierSWE [@SpaceXSI](https://x.com/SpaceXSI/status/2138737888007487986), [@kimmonismus](https://x.com/kimmonismus/status/2138741910730871072).
+- Musk asserted a "clear path to #1" with daily improvements and #1 ranking on `frontier-rsi.org` [@elonmusk](https://x.com/elonmusk/status/2138741044728733747), [@elonmusk](https://x.com/elonmusk/status/2138751939575746665); team members echoed the #1 prediction [@draecomino](https://x.com/draecomino/status/2138762413671600421).
+- In an early showcase, [@JasonBud](https://x.com/JasonBud/status/2138740997534212226) claimed a single Grok 5 session autonomously spawned 29,000+ sub-agents to reconstruct Manhattan with building interiors, subways, and real city permit-data scaffolding.
+
+## Facts vs. Opinions & Divergent Perspectives
+
+
+**Distillation Rumors Rebutted by Independent Failure Analysis**
+- In response to community rumors alleging Grok 5 was distilled from Anthropic models, SemiAnalysis's Dylan Patel pushed back directly: GDPx domain scores diverge sharply from Claude's profile, qualitative usage feels distinct, and failure-mode analysis shows fundamentally different error patterns [@dylan522p](https://x.com/dylan522p/status/2138797491889807412).
+
+**Supporting Perspectives**
+- **Competitive relief & anti-censorship**: Researchers and commentators welcomed a fourth genuine frontier lab—particularly one explicitly declining to restrict AI/RSI, cybersecurity, or biomedical research—amid backlash over Anthropic's refusal classifiers and privacy controversies [@Yuchenj_UW](https://x.com/Yuchenj_UW/status/2138742609254502796), [@Yuchenj_UW](https://x.com/Yuchenj_UW/status/2138753580194730479), [@kimmonismus](https://x.com/kimmonismus/status/2138753482500735248), [@kimmonismus](https://x.com/kimmonismus/status/2138788293240393808), [@eliebakouch](https://x.com/eliebakouch/status/2138797140440703295).
+- **Hands-on beta & peer reactions**: Beta tester [@theo](https://x.com/theo/status/2138744709703180727) confirmed it is a strong model; Perplexity CEO [@AravSrinivas](https://x.com/AravSrinivas/status/2138766557795025396) praised the benchmark numbers; OpenAI's [@willdepue](https://x.com/willdepue/status/2138760878728138933) highlighted the promise of SpaceX hardware dogfooding; and legal-tech users noted rapid adoption plans [@scottastevenson](https://x.com/scottastevenson/status/2138783795557892374).
+- **Rare transparency**: [@teortaxesTex](https://x.com/teortaxesTex/status/2138746035631435855) praised Musk for providing concrete parameter counts, looping architecture disclosures, and training timelines that OpenAI and Anthropic withhold—calling it "openness that matters" because it establishes an upper bound on the compute and data required to reach the frontier [@teortaxesTex](https://x.com/teortaxesTex/status/2138781138810241238).
+
+**Skeptical, Critical & Cautious Perspectives**
+- **Pre-launch branding skepticism**: Hours before launch, [@teortaxesTex](https://x.com/teortaxesTex/status/2138448938168414283) dismissed Musk as "a merchant" likely to slap the "Grok 5" label on an incremental upgrade over Grok 4.7—before reversing course post-benchmarks to note with alarm that Musk had actually *underpromised* (having estimated 49–55 on AA just six days earlier mid-RL), inverting a decade of "Elon time" [@teortaxesTex](https://x.com/teortaxesTex/status/2138752114109096276), [@teortaxesTex](https://x.com/teortaxesTex/status/2138752963967352961).
+- **Gated availability & hype**: Despite high-profile benchmarks, public developers cannot yet freely access Grok 5 beyond the request-gated beta [@teortaxesTex](https://x.com/teortaxesTex/status/2138767631767228856). Meanwhile, retail/investor commentary bundled Grok 5 with Cybercab, FSD 15, Optimus v3, and Starship as simultaneous "iPhone moments" [@genejchan](https://x.com/genejchan/status/2138694600932077792), drawing contrast with engineers focusing on reproducible evals.
+
+## Context: Why This Release Matters
+
+
+- **Looped Transformers enter the frontier**: Grok 5's 1.8T/3.6T looped foundation models arrive alongside growing research interest in looped transformers—including NVIDIA's 4B Dory2.0 looped model released the same week—signaling that parameter-reusing recurrent depth has crossed from academic curiosity into frontier pre-training [@llm_wizard](https://x.com/llm_wizard/status/2138456265781399696), [@elonmusk](https://x.com/elonmusk/status/2138747821062861268).
+- **Vertically integrated hardware & RSI loop**: Unlike pure software labs, SpaceXSI is training and dogfooding Grok 5 directly on aerospace, vehicle simulation, and chip-design workloads across SpaceX and Tesla—a closed-loop R&D flywheel that analysts view as a precursor to industrial recursive self-improvement [@SpaceXSI](https://x.com/SpaceXSI/status/2138737888007487986), [@teortaxesTex](https://x.com/teortaxesTex/status/2138781138810241238), [@willdepue](https://x.com/willdepue/status/2138760878728138933).
+- **Geopolitical and competitive timing**: Grok 5's arrival coincides with acute developer distrust of Anthropic over spyware/telemetry controversies and research refusals—prompting observers to link Anthropic's recent friction with SpaceX directly to SpaceXSI closing the capability gap [@TheZachMueller](https://x.com/TheZachMueller/status/2138754499997233293), [@teortaxesTex](https://x.com/teortaxesTex/status/2138793373788160364).
+
+## Other Releases
 
 **Open-Weight and Multimodal Model Releases**
 
